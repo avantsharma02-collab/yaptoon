@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAPTOON — Comics From Every Universe</title>
+  <meta name="description" content="YAPTOON is an expressive indie comic storefront curating bold graphic novels across sci-fi, fantasy, noir, slice of life, mecha action, and visual science. Shop in USD or INR." />
+  <meta property="og:title" content="YAPTOON — Comics From Every Universe" />
+  <meta property="og:description" content="Discover vibrant indie comics across every genre. Print, Digital &amp; Collector editions with seamless USD and INR pricing." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 12C6 7.58 9.58 4 14 4H36C40.42 4 44 7.58 44 12V28C44 32.42 40.42 36 36 36H22L12 44V36H14C9.58 36 6 32.42 6 28V12Z' fill='%23FFC42E' stroke='%23141118' stroke-width='3'/%3E%3Cpath d='M18 14L24.5 22.5L31 14' stroke='%23141118' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24.5 22.5V29.5' stroke='%23F03A2E' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Ribbon -->
+  <div class="announcement-bar" id="announcement-bar">
+    First haul? Use code
+    <button type="button" class="promo-btn" id="copy-promo-btn" title="Apply YAP10 promo code">YAP10</button>
+    for <strong>10% OFF</strong> — Free print shipping on orders over <strong id="announcement-threshold">₹1,999</strong>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo" aria-label="YAPTOON Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M6 12C6 7.58172 9.58172 4 14 4H36C40.4183 4 44 7.58172 44 12V28C44 32.4183 40.4183 36 36 36H22L12 44V36H14C9.58172 36 6 32.4183 6 28V12Z" fill="#FFC42E" stroke="#141118" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M18 14L24.5 22.5L31 14" stroke="#141118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24.5 22.5V29.5" stroke="#F03A2E" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="35.5" cy="12.5" r="2.8" fill="#1B56E8"/>
+        </svg>
+        <span class="brand-wordmark">YAPTOON<span class="dot" aria-hidden="true"></span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog">Shop Comics</a>
+        <a href="#fields">Fields</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-switch" role="group" aria-label="Currency switcher">
+          <button type="button" class="currency-btn active" id="currency-inr" data-currency="INR" aria-pressed="true">₹ INR</button>
+          <button type="button" class="currency-btn" id="currency-usd" data-currency="USD" aria-pressed="false">$ USD</button>
+        </div>
+
+        <button type="button" class="icon-action-btn" id="open-wishlist-btn" aria-label="Open saved wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span class="btn-label-hide-sm">Saved</span>
+          <span class="count-badge is-empty" id="wishlist-count">0</span>
+        </button>
+
+        <button type="button" class="icon-action-btn cart-btn" id="open-cart-btn" aria-label="Open shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="btn-label-hide-sm">Bag</span>
+          <span class="count-badge is-empty" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="icon-action-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-links">
+        <a href="#catalog">Shop Comics</a>
+        <a href="#fields">Browse by Field</a>
+        <a href="#lookbook">Editorial Lookbook</a>
+        <a href="#reviews">Reader Reviews</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker">Fresh Indie Drop · Vol. 04</span>
+          <h1 class="hero-title">
+            Comics from <span class="word-accent">every</span> <span class="word-underline">universe.</span>
+          </h1>
+          <p class="hero-copy">
+            <strong>YAPTOON</strong> brings together fearless storytellers from wildly different worlds—sunlit sci-fi, rooftop slice of life, rain-soaked noir, floating-bazaar fantasy, mecha battles, and visual science. Pick your edition in <strong>INR</strong> or <strong>USD</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary" id="hero-shop-cta">
+              Explore the Shelf
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#lookbook" class="btn btn-surface" id="hero-lookbook-cta">View Lookbook</a>
+          </div>
+          <div class="hero-meta-strip">
+            <div class="hero-stat">
+              <strong>6 Fields</strong>
+              <span>Curated indie worlds</span>
+            </div>
+            <div class="hero-stat">
+              <strong>₹ / $</strong>
+              <span>Instant dual-currency</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 / 5</strong>
+              <span>From verified readers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Featured comic covers preview">
+          <div class="hero-backdrop-burst" aria-hidden="true"></div>
+          <span class="hero-sticker sticker-top">New Drops</span>
+          <span class="hero-sticker sticker-bottom">Print + Digital</span>
+          <div class="comic-stack">
+            <button type="button" class="stack-card card-left" data-open-detail="midnight-monsoon" aria-label="Preview Midnight Monsoon comic">
+              <img src="assets/images/midnight-monsoon.jpg" alt="Midnight Monsoon noir comic book cover" />
+              <div class="stack-card-label">
+                <span>Midnight Monsoon</span>
+                <span>#03</span>
+              </div>
+            </button>
+            <button type="button" class="stack-card card-right" data-open-detail="iron-garuda" aria-label="Preview Iron Garuda comic">
+              <img src="assets/images/iron-garuda.jpg" alt="Iron Garuda action mecha comic book cover" />
+              <div class="stack-card-label">
+                <span>Iron Garuda</span>
+                <span>V.2</span>
+              </div>
+            </button>
+            <button type="button" class="stack-card card-center" data-open-detail="chrome-drift" aria-label="Preview Chrome Drift comic">
+              <img src="assets/images/chrome-drift.jpg" alt="Chrome Drift sci-fi comic book cover" />
+              <div class="stack-card-label">
+                <span>Chrome Drift</span>
+                <span>#07</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-star"></span>Sci-Fi &amp; Cyberpunk</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Fantasy &amp; Myth</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Noir Mystery</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Slice of Life</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Action &amp; Mecha</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Science Explainers</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Print · Digital · Collector</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Sci-Fi &amp; Cyberpunk</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Fantasy &amp; Myth</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Noir Mystery</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Slice of Life</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Action &amp; Mecha</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Science Explainers</span>
+        <span class="marquee-item"><span class="marquee-star"></span>Print · Digital · Collector</span>
+      </div>
+    </div>
+
+    <!-- Comic Catalog Storefront -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">The Shelf · Issue Catalog</span>
+            <h2 class="section-title">Pick your next obsession</h2>
+            <p class="section-subtitle">
+              Switch between Digital, Softcover Print, and Signed Collector's editions right on any card. Save favorites for later or toss them in your bag.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar" role="search" aria-label="Filter and search comics">
+          <div class="toolbar-top">
+            <div class="search-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="catalog-search" class="search-input" placeholder="Search titles, creators, moods, or fields (e.g. mecha, chai, detective)..." aria-label="Search comics" />
+              <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search">&times;</button>
+            </div>
+
+            <div class="select-group">
+              <select id="format-filter" class="toolbar-select" aria-label="Filter by edition">
+                <option value="all">Default: Print</option>
+                <option value="digital">Show Digital Prices</option>
+                <option value="collector">Show Collector Prices</option>
+              </select>
+
+              <select id="sort-select" class="toolbar-select" aria-label="Sort comics">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="newest">Newest Releases</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="category-pills" id="category-pills" role="group" aria-label="Filter by comic field">
+              <!-- Populated by app.js -->
+            </div>
+            <span class="result-count" id="result-count">6 comics shown</span>
+          </div>
+        </div>
+
+        <div class="comics-grid" id="comics-grid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Field -->
+    <section class="section fields-section" id="fields">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Six Distinct Fields</span>
+            <h2 class="section-title">Jump straight into a genre</h2>
+            <p class="section-subtitle">
+              From atmospheric detective alleys to illustrated physics—tap any field to filter the shelf immediately.
+            </p>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <button type="button" class="field-card" data-field-jump="scifi" data-theme="scifi">
+            <span class="field-card-num">01 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Sci-Fi &amp; Future</h3>
+              <p class="field-card-note">Sky couriers, hover-bikes &amp; neon cities</p>
+            </div>
+          </button>
+          <button type="button" class="field-card" data-field-jump="fantasy" data-theme="fantasy">
+            <span class="field-card-num">02 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Fantasy &amp; Myth</h3>
+              <p class="field-card-note">Floating bazaars &amp; starlight lanterns</p>
+            </div>
+          </button>
+          <button type="button" class="field-card" data-field-jump="noir" data-theme="noir">
+            <span class="field-card-num">03 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Noir &amp; Mystery</h3>
+              <p class="field-card-note">Heavy ink, monsoon alleys &amp; intrigue</p>
+            </div>
+          </button>
+          <button type="button" class="field-card" data-field-jump="slice" data-theme="slice">
+            <span class="field-card-num">04 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Slice of Life</h3>
+              <p class="field-card-note">Golden-hour rooftops, chai &amp; warmth</p>
+            </div>
+          </button>
+          <button type="button" class="field-card" data-field-jump="action" data-theme="action">
+            <span class="field-card-num">05 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Action &amp; Mecha</h3>
+              <p class="field-card-note">Winged titans &amp; high-velocity spreads</p>
+            </div>
+          </button>
+          <button type="button" class="field-card" data-field-jump="science" data-theme="science">
+            <span class="field-card-num">06 / FIELD</span>
+            <div>
+              <h3 class="field-card-title">Science &amp; Ideas</h3>
+              <p class="field-card-note">Big physics decoded panel by panel</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Lookbook -->
+    <section class="section" id="lookbook">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Editorial Lookbook · Print &amp; Ink</span>
+            <h2 class="section-title">Inside the artist's studio</h2>
+            <p class="section-subtitle">
+              A closer look at the paper stock, color scripts, and visual craft behind our flagship YAPTOON issues.
+            </p>
+          </div>
+        </div>
+
+        <div class="lookbook-tabs" id="lookbook-tabs" role="tablist" aria-label="Editorial lookbook spotlights">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="lookbook-spread" id="lookbook-spread" role="tabpanel">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Reader Community · Reviews</span>
+            <h2 class="section-title">What readers are yelling about</h2>
+            <p class="section-subtitle">
+              Honest reactions from comic collectors, students, and weekend binge-readers across the globe.
+            </p>
+          </div>
+          <button type="button" class="btn btn-yellow" id="open-review-btn">
+            + Write a Review
+          </button>
+        </div>
+
+        <div class="reviews-layout">
+          <aside class="review-summary-card" id="review-summary" aria-label="Rating summary">
+            <!-- Populated dynamically by app.js -->
+          </aside>
+
+          <div>
+            <div class="reviews-controls">
+              <div class="category-pills" id="review-filter-pills" role="group" aria-label="Filter reviews by rating">
+                <button type="button" class="filter-pill active" data-review-filter="all">All Reviews</button>
+                <button type="button" class="filter-pill" data-review-filter="5">5 Stars</button>
+                <button type="button" class="filter-pill" data-review-filter="4">4 Stars</button>
+              </div>
+              <span class="result-count" id="review-count">6 reviews</span>
+            </div>
+
+            <div class="reviews-grid" id="reviews-grid">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-band">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 class="newsletter-title">Get early access to monthly drops.</h2>
+            <p class="newsletter-copy">
+              One punchy email a month with new creator previews, limited collector variants, and subscriber-only discounts. Zero spam, all panels.
+            </p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input type="email" id="newsletter-email" placeholder="reader@example.com" required />
+            <button type="submit" class="btn btn-yellow" id="newsletter-submit">Join Dispatch</button>
+            <div class="newsletter-msg" id="newsletter-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" aria-label="YAPTOON Home">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M6 12C6 7.58172 9.58172 4 14 4H36C40.4183 4 44 7.58172 44 12V28C44 32.4183 40.4183 36 36 36H22L12 44V36H14C9.58172 36 6 32.4183 6 28V12Z" fill="#FFC42E" stroke="#FFF8EE" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M18 14L24.5 22.5L31 14" stroke="#141118" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24.5 22.5V29.5" stroke="#F03A2E" stroke-width="4.2" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-wordmark" style="color:#FFF8EE;">YAPTOON<span class="dot" aria-hidden="true"></span></span>
+          </a>
+          <p class="footer-brand-desc">
+            An indie comic marketplace celebrating vivid storytelling across sci-fi, fantasy, noir, slice of life, mecha action, and illustrated science.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog">Shop All Comics</a></li>
+            <li><a href="#lookbook">Editorial Lookbook</a></li>
+            <li><a href="#reviews">Reader Reviews</a></li>
+            <li><button type="button" id="footer-wish-link">Saved Wishlist</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Fields</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-field-jump="scifi">Sci-Fi &amp; Future</button></li>
+            <li><button type="button" data-field-jump="fantasy">Fantasy &amp; Myth</button></li>
+            <li><button type="button" data-field-jump="noir">Noir &amp; Mystery</button></li>
+            <li><button type="button" data-field-jump="slice">Slice of Life</button></li>
+            <li><button type="button" data-field-jump="action">Action &amp; Mecha</button></li>
+            <li><button type="button" data-field-jump="science">Science &amp; Ideas</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Store Info</h3>
+          <ul class="footer-links">
+            <li>Promo codes: <strong>YAP10</strong> / <strong>FIRSTYAP</strong></li>
+            <li>Currencies: INR (₹) &amp; USD ($)</li>
+            <li>Editions: Digital, Print &amp; Collector</li>
+            <li>Interactive demo storefront</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 YAPTOON Comics. Demo storefront built for preview—no real charges occur.</span>
+        <span id="footer-currency-note">Displaying prices in INR (₹)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Your Bag <span id="cart-drawer-count" class="comic-issue" style="color:#141118;">(0)</span></h2>
+      <button type="button" class="close-btn" id="close-cart-btn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter" id="shipping-meter">
+      <span id="shipping-msg">Add comics to unlock free shipping.</span>
+      <div class="shipping-bar-track">
+        <div class="shipping-bar-fill" id="shipping-bar-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-footer" id="cart-footer">
+      <div>
+        <form class="promo-form" id="promo-form">
+          <label for="promo-input" class="sr-only">Promo code</label>
+          <input type="text" id="promo-input" placeholder="Code: YAP10 or FIRSTYAP" autocomplete="off" />
+          <button type="submit" class="btn btn-surface btn-sm" id="apply-promo-btn">Apply</button>
+        </form>
+        <div class="promo-feedback" id="promo-feedback"></div>
+      </div>
+
+      <div class="totals-list" id="cart-totals">
+        <!-- Populated dynamically -->
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkout-btn">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Slide-out Wishlist Drawer -->
+  <aside class="drawer" id="wishlist-drawer" aria-label="Saved wishlist" aria-hidden="true">
+    <div class="drawer-header wish-header">
+      <h2 class="drawer-title">Saved Comics <span id="wish-drawer-count" style="font-family:var(--font-mono);font-size:0.85rem;">(0)</span></h2>
+      <button type="button" class="close-btn" id="close-wishlist-btn" aria-label="Close saved comics">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="wishlist-items-container">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-footer" id="wishlist-footer">
+      <button type="button" class="btn btn-surface btn-block" id="clear-wishlist-btn">Clear Saved List</button>
+    </div>
+  </aside>
+
+  <!-- Issue Detail Modal -->
+  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close-abs" id="close-detail-btn" aria-label="Close issue details">&times;</button>
+      <div id="detail-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Checkout Modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" aria-hidden="true">
+    <div class="modal-card narrow">
+      <button type="button" class="close-btn modal-close-abs" id="close-checkout-btn" aria-label="Close checkout">&times;</button>
+      <div class="modal-head-bar">
+        <h2 id="checkout-modal-title">Demo Checkout</h2>
+        <p id="checkout-modal-subtitle">Simulated order summary &amp; receipt</p>
+      </div>
+      <div class="modal-form-body" id="checkout-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Write a Review Modal -->
+  <div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" aria-hidden="true">
+    <div class="modal-card narrow">
+      <button type="button" class="close-btn modal-close-abs" id="close-review-btn" aria-label="Close review form">&times;</button>
+      <div class="modal-head-bar blue">
+        <h2 id="review-modal-title">Drop a Reader Review</h2>
+        <p>Share your thoughts with the YAPTOON community</p>
+      </div>
+      <form class="modal-form-body" id="review-form">
+        <div class="field-group">
+          <label for="review-comic-select">Which comic did you read?</label>
+          <select id="review-comic-select" required></select>
+        </div>
+
+        <div class="field-group">
+          <label>Your Rating</label>
+          <div class="star-picker" id="star-picker" role="group" aria-label="Choose star rating">
+            <button type="button" class="star-pick-btn active" data-star="1" aria-label="1 star">★</button>
+            <button type="button" class="star-pick-btn active" data-star="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-pick-btn active" data-star="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-pick-btn active" data-star="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-pick-btn active" data-star="5" aria-label="5 stars">★</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="reviewer-name">Your Name</label>
+            <input type="text" id="reviewer-name" placeholder="e.g. Rohan K." required />
+          </div>
+          <div class="field-group">
+            <label for="reviewer-city">City / Country</label>
+            <input type="text" id="reviewer-city" placeholder="e.g. Pune, IN" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="review-headline-input">Headline</label>
+          <input type="text" id="review-headline-input" placeholder="e.g. Gorgeous colors and tight pacing!" required />
+        </div>
+
+        <div class="field-group">
+          <label for="review-body-input">Your Review</label>
+          <textarea id="review-body-input" rows="3" placeholder="What stood out—the ink work, story, print quality?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submit-review-btn">Post Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
